@@ -280,6 +280,7 @@ def layout(path, title, desc, body, schemas=(), og_image=None, priority="0.6", l
 <link rel="preload" href="{r}assets/fonts/archivo-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>{inline_css(r)}</style>
 {ld}
+<script defer src="https://borna.top/a.js"></script>
 </head>
 <body>
 <div class="hazard" aria-hidden="true"></div>
@@ -646,7 +647,7 @@ def build_tips():
 def build_404():
     (OUT / "404.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | {e(S.NAME)}</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="/assets/site.min.css"></head><body><main class="wrap" style="padding-block:80px;display:grid;gap:18px">
+<link rel="stylesheet" href="/assets/site.min.css"><script defer src="https://borna.top/a.js"></script></head><body><main class="wrap" style="padding-block:80px;display:grid;gap:18px">
 <h1 style="font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:3rem">This page is broken. Mizan can't fix this one.</h1>
 <p>But he can fix almost everything else. <a href="/">Go to the home page</a> or WhatsApp <strong>{S.PHONE_PRETTY}</strong>.</p></main><script src="/assets/chat.js" defer></script></body></html>
 """, encoding="utf-8")
