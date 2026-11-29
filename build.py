@@ -165,7 +165,8 @@ def image_variants(stem):
                     continue
                 im.resize((x, round(h * x / w)), Image.LANCZOS).save(out, **opts)
     else:
-        found = sorted(int(p.stem.rsplit("-", 1)[1]) for p in vdir.glob(f"{stem}-*.webp"))
+        # only "<stem>-<width>": "work-rack-*" must not pick up "work-rack-dressing-960"
+        found = sorted(int(p.stem[len(stem) + 1:]) for p in vdir.glob(f"{stem}-*.webp") if p.stem[len(stem) + 1:].isdigit())
         widths, w = found, found[-1]
         h = round(w * 3 / 4)
     _dims[stem] = (widths, w, h)

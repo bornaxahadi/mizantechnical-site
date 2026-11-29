@@ -21,7 +21,7 @@ def check(ok, msg):
 
 pages = sorted(p for p in ROOT.rglob("index.html") if not any(x in p.parts for x in ("src", "tests", ".git")))
 pages.append(ROOT / "404.html")
-skip_hosts = {"wa.me", "www.google.com", "search.google.com", "www.facebook.com", "fonts.googleapis.com", "fonts.gstatic.com", "images.unsplash.com", "formsubmit.co", "schema.org", "mizantechnical.site", "claude.ai"}
+skip_hosts = {"wa.me", "www.google.com", "search.google.com", "www.facebook.com", "fonts.googleapis.com", "fonts.gstatic.com", "images.unsplash.com", "formsubmit.co", "schema.org", "mizantechnical.site", "claude.ai", "borna.top"}
 
 for page in pages:
     html = page.read_text()
